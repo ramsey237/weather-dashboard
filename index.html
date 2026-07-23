@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header-title">
+        <span class="header-icon">&#9925;</span>
+        Weather Dashboard
+      </h1>
+    </header>
+
+    <main>
+      <section class="search-section">
+        <form class="search-form" id="search-form">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search for a city..."
+            autocomplete="off"
+            required
+          >
+          <button type="submit" class="search-btn" id="search-btn" aria-label="Search">
+            &#128269;
+          </button>
+        </form>
+        <button class="geo-btn" id="geo-btn" aria-label="Use current location">
+          <span>&#127758;</span> Use Current Location
+        </button>
+      </section>
+
+      <section class="favorites-section" id="favorites-section" aria-label="Favorite cities">
+        <h2 class="section-title">
+          <span>&#9733;</span> Favorites
+        </h2>
+        <div class="favorites-list" id="favorites-list"></div>
+        <p class="favorites-empty" id="favorites-empty">No saved cities yet. Search for a city and save it!</p>
+      </section>
+
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="error-toast" id="error-toast" role="alert">
+        <p id="error-message"></p>
+        <button class="error-close" id="error-close" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <section class="current-weather" id="current-weather" aria-label="Current weather"></section>
+
+      <section class="forecast" id="forecast" aria-label="5-day weather forecast">
+        <h2 class="section-title">5-Day Forecast</h2>
+        <div class="forecast-cards" id="forecast-cards"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
